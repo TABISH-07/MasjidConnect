@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary & Brand Palette -->
+    <color name="colorPrimary">#6D9773</color>
+    <color name="colorPrimaryDark">#0C3B2E</color>
+    <color name="colorAccent">#B46617</color>
+    <color name="highlightGold">#FFBA00</color>
+
+    <!-- Light Mode Surfaces & Text -->
+    <color name="background">#EAF6EF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surfaceMuted">#D9EDE1</color>
+    <color name="surfaceBorder">#CDE2D5</color>
+    <color name="textPrimary">#0C3B2E</color>
+    <color name="textSecondary">#3E5E52</color>
+    <color name="textOnDark">#FFFFFF</color>
+
+    <!-- Night Mode Surfaces -->
+    <color name="darkBackground">#07251D</color>
+    <color name="darkSurface">#0C3B2E</color>
+    <color name="darkElevated">#134E3E</color>
+</resources>
