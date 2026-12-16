@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Mosque": {
+      "title": "Mosque",
+      "description": "A mosque in Kahuta with its daily Jamaat prayer timings and optimistic concurrency version.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Mosque name" },
+        "area": { "type": "string", "description": "Neighborhood or area in Kahuta" },
+        "address": { "type": "string", "description": "Street address" },
+        "city": { "type": "string", "description": "City name (Kahuta)" },
+        "fajrTime": { "type": "string", "description": "Fajr Jamaat time" },
+        "zuhrTime": { "type": "string", "description": "Zuhr Jamaat time" },
+        "asrTime": { "type": "string", "description": "Asr Jamaat time" },
+        "maghribTime": { "type": "string", "description": "Maghrib Jamaat time" },
+        "ishaTime": { "type": "string", "description": "Isha Jamaat time" },
+        "jumuahTime": { "type": "string", "description": "Jumuah Jamaat time" },
+        "active": { "type": "boolean", "description": "Whether the mosque record is active" },
+        "version": { "type": "integer", "description": "Optimistic concurrency version incremented on each update" },
+        "updatedByUid": { "type": "string", "description": "Firebase Auth UID of the last updater" },
+        "updatedByEmail": { "type": "string", "description": "Email of the last updater" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp (FieldValue.serverTimestamp())" }
+      },
+      "required": [
+        "name",
+        "area",
+        "address",
+        "city",
+        "fajrTime",
+        "zuhrTime",
+        "asrTime",
+        "maghribTime",
+        "ishaTime",
+        "jumuahTime",
+        "active",
+        "version",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAssignment": {
+      "title": "AdminAssignment",
+      "description": "Maps a verified Google email address to a single assigned Mosque ID for Mosque Admin authorization.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Lowercased Google account email" },
+        "displayName": { "type": "string", "description": "Mosque Admin display name" },
+        "assignedMosqueId": { "type": "string", "description": "Target mosque document ID" },
+        "assignedMosqueName": { "type": "string", "description": "Target mosque display name" },
+        "active": { "type": "boolean", "description": "Whether the admin assignment is active" },
+        "createdByUid": { "type": "string", "description": "Super Admin UID who created the assignment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp" }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "assignedMosqueId",
+        "assignedMosqueName",
+        "active",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SuperAdmin": {
+      "title": "SuperAdmin",
+      "description": "Additional Super Admin accounts authorized to manage mosques and mosque admins.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Lowercased email of Super Admin" },
+        "displayName": { "type": "string", "description": "Super Admin display name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp" }
+      },
+      "required": ["email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/mosques/{mosqueId}": {
+      "schema": { "$ref": "#/entities/Mosque" },
+      "description": "Public directory of mosques in Kahuta and their daily Jamaat timings."
+    },
+    "/admin_assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AdminAssignment" },
+      "description": "Mosque Admin assignments keyed by lowercased Google email."
+    },
+    "/super_admins/{userId}": {
+      "schema": { "$ref": "#/entities/SuperAdmin" },
+      "description": "Super Admin lookup records keyed by Firebase Auth UID."
+    }
+  }
+}

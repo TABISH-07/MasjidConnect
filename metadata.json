@@ -1,0 +1,6 @@
+{
+  "name": "MasjidConnect",
+  "description": "Islamic companion app for Kahuta mosque prayer timings, daily Masnoon Duas, Deen Essentials, Digital Zikr counter, and AI Islamic Voice Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

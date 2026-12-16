@@ -1,0 +1,206 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasVerifiedEmail() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string;
+    }
+
+    function callerEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 120 &&
+        email.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        (hasVerifiedEmail() && callerEmail() == 'masabahmed201@gmail.com') ||
+        exists(/databases/$(database)/documents/super_admins/$(request.auth.uid))
+      );
+    }
+
+    function isAssignedMosqueAdmin(mosqueId) {
+      return hasVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admin_assignments/$(callerEmail())) &&
+        get(/databases/$(database)/documents/admin_assignments/$(callerEmail())).data.active == true &&
+        get(/databases/$(database)/documents/admin_assignments/$(callerEmail())).data.assignedMosqueId == mosqueId;
+    }
+
+    function isValidTimeStr(t) {
+      return t is string && t.size() >= 4 && t.size() <= 16;
+    }
+
+    function isValidMosque(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        data.area is string && data.area.size() >= 2 && data.area.size() <= 80 &&
+        data.address is string && data.address.size() >= 4 && data.address.size() <= 200 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 60 &&
+        isValidTimeStr(data.fajrTime) &&
+        isValidTimeStr(data.zuhrTime) &&
+        isValidTimeStr(data.asrTime) &&
+        isValidTimeStr(data.maghribTime) &&
+        isValidTimeStr(data.ishaTime) &&
+        isValidTimeStr(data.jumuahTime) &&
+        data.active is bool &&
+        data.version is int && data.version >= 1 &&
+        data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 &&
+        data.updatedByEmail is string && data.updatedByEmail.size() >= 0 && data.updatedByEmail.size() <= 120 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAdminAssignment(data) {
+      return isValidEmail(data.email) &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80 &&
+        isValidId(data.assignedMosqueId) &&
+        data.assignedMosqueName is string && data.assignedMosqueName.size() >= 2 && data.assignedMosqueName.size() <= 100 &&
+        data.active is bool &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSuperAdmin(data) {
+      return isValidEmail(data.email) &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80 &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // Public Kahuta mosques directory (active mosques readable without login; writes strictly role-gated)
+    match /mosques/{mosqueId} {
+      allow get: if isValidId(mosqueId) && (
+        existing().active == true ||
+        isSuperAdmin() ||
+        isAssignedMosqueAdmin(mosqueId)
+      );
+
+      allow list: if existing().active == true || isSuperAdmin();
+
+      allow create: if isValidId(mosqueId) &&
+        isSuperAdmin() &&
+        incoming().keys().hasAll([
+          'name', 'area', 'address', 'city',
+          'fajrTime', 'zuhrTime', 'asrTime', 'maghribTime', 'ishaTime', 'jumuahTime',
+          'active', 'version', 'updatedByUid', 'updatedByEmail', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'name', 'area', 'address', 'city',
+          'fajrTime', 'zuhrTime', 'asrTime', 'maghribTime', 'ishaTime', 'jumuahTime',
+          'active', 'version', 'updatedByUid', 'updatedByEmail', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidMosque(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().version == 1;
+
+      allow update: if isValidId(mosqueId) &&
+        isSignedIn() &&
+        isValidMosque(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedByUid == request.auth.uid &&
+        (
+          (
+            isSuperAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'area', 'address', 'city',
+              'fajrTime', 'zuhrTime', 'asrTime', 'maghribTime', 'ishaTime', 'jumuahTime',
+              'active', 'version', 'updatedByUid', 'updatedByEmail', 'updatedAt'
+            ])
+          ) ||
+          (
+            isAssignedMosqueAdmin(mosqueId) &&
+            incoming().version == existing().version + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fajrTime', 'zuhrTime', 'asrTime', 'maghribTime', 'ishaTime', 'jumuahTime',
+              'version', 'updatedByUid', 'updatedByEmail', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(mosqueId) && isSuperAdmin();
+    }
+
+    // Mosque Admin role assignments keyed by lowercased Google email
+    match /admin_assignments/{assignmentId} {
+      allow get: if isValidEmail(assignmentId) && isSignedIn() && (
+        isSuperAdmin() ||
+        (hasVerifiedEmail() && callerEmail() == assignmentId)
+      );
+
+      allow list: if isSuperAdmin() ||
+        (hasVerifiedEmail() && existing().email == callerEmail());
+
+      allow create: if isValidEmail(assignmentId) &&
+        isSuperAdmin() &&
+        incoming().keys().hasAll([
+          'email', 'displayName', 'assignedMosqueId', 'assignedMosqueName',
+          'active', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'email', 'displayName', 'assignedMosqueId', 'assignedMosqueName',
+          'active', 'createdByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidAdminAssignment(incoming()) &&
+        incoming().email == assignmentId &&
+        incoming().createdByUid == request.auth.uid &&
+        exists(/databases/$(database)/documents/mosques/$(incoming().assignedMosqueId));
+
+      allow update: if isValidEmail(assignmentId) &&
+        isSuperAdmin() &&
+        isValidAdminAssignment(incoming()) &&
+        incoming().email == existing().email &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'assignedMosqueId', 'assignedMosqueName', 'active', 'updatedAt'
+        ]) &&
+        exists(/databases/$(database)/documents/mosques/$(incoming().assignedMosqueId));
+
+      allow delete: if isValidEmail(assignmentId) && isSuperAdmin();
+    }
+
+    // Super Admin directory
+    match /super_admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (
+        request.auth.uid == userId || isSuperAdmin()
+      );
+      allow list: if isSuperAdmin();
+      allow create, update: if isValidId(userId) &&
+        isSuperAdmin() &&
+        incoming().keys().hasAll(['email', 'displayName', 'createdAt']) &&
+        incoming().keys().hasOnly(['email', 'displayName', 'createdAt']) &&
+        isValidSuperAdmin(incoming());
+      allow delete: if isValidId(userId) && isSuperAdmin();
+    }
+  }
+}

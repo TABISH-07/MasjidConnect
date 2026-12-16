@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">MasjidConnect</string>
+    <string name="tagline">Kahuta Islamic Companion</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_mosques">Mosques</string>
+    <string name="nav_duas">Daily Duas</string>
+    <string name="nav_essentials">Deen Essentials</string>
+    <string name="nav_zikr">Digital Zikr</string>
+    <string name="nav_assistant">AI Assistant</string>
+    <string name="nav_admin">Admin Portal</string>
+    <string name="nav_settings">Settings</string>
+    <string name="confirm_update_title">Update Prayer Timings</string>
+    <string name="confirm_update_message">Are you sure you want to update the prayer timings?</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm_save">Confirm &amp; Save</string>
+    <string name="error_mic_permission">Microphone permission is needed to use voice questions. You can still type your questions below.</string>
+    <string name="ai_disclaimer">Educational companion only. Always consult a qualified local scholar or Mufti for binding religious rulings (Fatwa).</string>
+</resources>
