@@ -65,6 +65,8 @@ private val DUA_CATEGORIES = listOf(
     "Waking Up Dua",
     "Washroom Entry and Exit Duas",
     "Travelling Dua",
+    "Dua for Increase in Knowledge",
+    "- Dua After Eating",
     "Morning Adhkar",
     "Evening Adhkar",
     "Daily Protection Duas",
