@@ -25,3 +25,7 @@
 1. Schema blueprint is defined in `firebase-blueprint.json`.
 2. Security rules are defined in `firestore.rules` and verified with `@firebase/rules-unit-testing` in `firestore.test.js`.
 3. Super Admin bootstrap email is configured in `firestore.rules` (`masabahmed201@gmail.com`) and can assign Mosque Admins by Google email in the **Admin Portal**.
+
+
+## project status
+MasjidConnect is an android application designed to help users find mosque prayer times and access essentials islamic features.
