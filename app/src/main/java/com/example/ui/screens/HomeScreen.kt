@@ -115,7 +115,7 @@ fun HomeScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(204.dp)
+                            .height(230.dp)
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.img_masjid_hero),
