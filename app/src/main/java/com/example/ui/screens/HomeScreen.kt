@@ -101,8 +101,11 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 700.dp),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            contentPadding = PaddingValues(
+    horizontal = 18.dp,
+    vertical = 20.dp
+),
+verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             // Hero Banner Card (Deep Forest Green + Golden Yellow Pill)
             item {
