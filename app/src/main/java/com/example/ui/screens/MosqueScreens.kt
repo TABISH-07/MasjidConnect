@@ -166,8 +166,9 @@ fun MosquesListScreen(
                         unfocusedBorderColor = sectionColors.surfaceCardBorder
                     ),
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("mosques_search_input")
+    .fillMaxWidth()
+    .padding(vertical = 4.dp)
+    .testTag("mosques_search_input")
                 )
             }
 
@@ -202,9 +203,13 @@ fun MosquesListScreen(
                 items(mosques, key = { it.id }) { mosque ->
                     val isHome = mosque.id == selectedHomeMosqueId
                     Card(
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(containerColor = sectionColors.surfaceCardBg),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+    shape = RoundedCornerShape(24.dp),
+    colors = CardDefaults.cardColors(
+        containerColor = sectionColors.surfaceCardBg
+    ),
+    elevation = CardDefaults.cardElevation(
+        defaultElevation = 4.dp
+    ),
                         border = BorderStroke(
                             width = if (isHome) 1.8.dp else 1.dp,
                             color = if (isHome) sectionColors.highlightGold else sectionColors.surfaceCardBorder
@@ -214,7 +219,10 @@ fun MosquesListScreen(
                             .testTag("mosque_card_${mosque.id}")
                             .clickable { onMosqueClick(mosque.id) }
                     ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
+                        Column(
+    modifier = Modifier.padding(20.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp)
+) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -222,11 +230,11 @@ fun MosquesListScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = mosque.name,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = sectionColors.onSurfaceCard
-                                    )
+    text = mosque.name,
+    style = MaterialTheme.typography.titleLarge,
+    fontWeight = FontWeight.Bold,
+    color = sectionColors.onSurfaceCard
+)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
                                             imageVector = Icons.Default.LocationOn,
@@ -236,10 +244,11 @@ fun MosquesListScreen(
                                         )
                                         Spacer(modifier = Modifier.width(3.dp))
                                         Text(
-                                            text = "${mosque.area} • ${mosque.address}",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = sectionColors.onSurfaceCardMuted
-                                        )
+    text = "${mosque.area} • ${mosque.address}",
+    style = MaterialTheme.typography.bodyMedium,
+    color = sectionColors.onSurfaceCardMuted,
+    lineHeight = 20.sp
+)
                                     }
                                 }
                                 IconButton(
@@ -254,12 +263,41 @@ fun MosquesListScreen(
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                PrayerChip("Fajr", mosque.fajrTime, Modifier.weight(1f), highlighted = true)
+                            Spacer(modifier = Modifier.height(16.dp))
+
+Text(
+    text = "DAILY PRAYER TIMES",
+    style = MaterialTheme.typography.labelLarge,
+    fontWeight = FontWeight.Bold,
+    color = sectionColors.amberAccent
+)
+
+Spacer(modifier = Modifier.height(8.dp))
+
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    PrayerChip(
+        "Fajr",
+        mosque.fajrTime,
+        Modifier.weight(1f),
+        highlighted = true
+    )
+    PrayerChip("Zuhr", mosque.zuhrTime, Modifier.weight(1f))
+    PrayerChip("Asr", mosque.asrTime, Modifier.weight(1f))
+}
+
+Spacer(modifier = Modifier.height(8.dp))
+
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+    PrayerChip("Maghrib", mosque.maghribTime, Modifier.weight(1f))
+    PrayerChip("Isha", mosque.ishaTime, Modifier.weight(1f))
+    PrayerChip("Jumuah", mosque.jumuahTime, Modifier.weight(1f))
+}
                                 PrayerChip("Zuhr", mosque.zuhrTime, Modifier.weight(1f))
                                 PrayerChip("Asr", mosque.asrTime, Modifier.weight(1f))
                             }
