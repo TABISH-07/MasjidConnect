@@ -126,8 +126,11 @@ fun DigitalZikrScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 700.dp),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+           contentPadding = PaddingValues(
+    horizontal = 20.dp,
+    vertical = 20.dp
+),
+verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 Row(
