@@ -66,9 +66,11 @@ fun DeenEssentialsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 700.dp),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+            contentPadding = PaddingValues(
+    horizontal = 20.dp,
+    vertical = 20.dp
+),
+verticalArrangement = Arrangement.spacedBy(16.dp)
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -151,15 +153,18 @@ private fun DeenTopicCard(
     val sectionColors = MasjidTheme.sectionColors
 
     Card(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = sectionColors.surfaceCardBg),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         border = BorderStroke(1.dp, sectionColors.surfaceCardBorder),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("deen_topic_${topic.id}")
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+       Column(
+    modifier = Modifier.padding(20.dp),
+    verticalArrangement = Arrangement.spacedBy(2.dp)
+) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
