@@ -393,12 +393,13 @@ fun MosqueDetailScreen(
 
                 item {
                     Card(
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(containerColor = sectionColors.darkCardBg),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 5.dp),
+                       elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Column(modifier = Modifier.padding(20.dp)) {
+                        Column(
+    modifier = Modifier.padding(24.dp),
+    verticalArrangement = Arrangement.spacedBy(2.dp)
+) { {
                             Surface(
                                 shape = RoundedCornerShape(50),
                                 color = sectionColors.highlightGold
