@@ -206,67 +206,30 @@ fun MasjidSplashOverlay(
     }
 }
 
-@Composable
 fun SyncStatusBadge(
-    isSynced: Boolean,
-    pendingStatus: String? = null,
-    modifier: Modifier = Modifier
-) {
-    val (label, color, icon) = when (pendingStatus) {
-        "CONFLICT" -> Triple("Conflict", StatusConflict, Icons.Default.Warning)
-        "PENDING_SYNC", "SYNCING", "FAILED" -> Triple("Pending Sync", StatusPending, Icons.Default.CloudQueue)
-        else -> if (isSynced) {
-            Triple("Synced", StatusSynced, Icons.Default.CloudDone)
-        } else {
-            Triple("Offline Cache", StatusPending, Icons.Default.CloudOff)
-        }
-    }
-
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = color.copy(alpha = 0.14f),
-        border = BorderStroke(1.dp, color.copy(alpha = 0.45f)),
-        modifier = modifier
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = color,
-                modifier = Modifier.size(14.dp)
-            )
-            Spacer(modifier = Modifier.width(5.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = color
-            )
-        }
-    }
-}
 
 @Composable
 fun SheetDragHandle(
     modifier: Modifier = Modifier
 ) {
     val sectionColors = MasjidTheme.sectionColors
+
     Box(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
         contentAlignment = Alignment.Center
     ) {
         Surface(
             shape = RoundedCornerShape(50),
             color = sectionColors.dragHandleColor,
             modifier = Modifier
-                .width(38.dp)
-                .height(4.dp)
+                .width(40.dp)
+                .height(5.dp)
         ) {}
     }
 }
+
 
 @Composable
 fun PrayerChip(
@@ -276,31 +239,52 @@ fun PrayerChip(
     highlighted: Boolean = false
 ) {
     val sectionColors = MasjidTheme.sectionColors
+
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = if (highlighted) {
             sectionColors.darkCardBg
         } else {
             sectionColors.chipSurface
         },
+        border = BorderStroke(
+            1.dp,
+            if (highlighted) {
+                sectionColors.highlightGold.copy(alpha = 0.35f)
+            } else {
+                sectionColors.surfaceCardBorder
+            }
+        ),
         modifier = modifier
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(
+                horizontal = 12.dp,
+                vertical = 10.dp
+            )
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = if (highlighted) sectionColors.highlightGold else sectionColors.amberAccent
+                color = if (highlighted) {
+                    sectionColors.highlightGold
+                } else {
+                    sectionColors.amberAccent
+                }
             )
-            Spacer(modifier = Modifier.height(2.dp))
+
             Text(
                 text = time,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = if (highlighted) TextOnDark else sectionColors.onSurfaceCard
+                color = if (highlighted) {
+                    TextOnDark
+                } else {
+                    sectionColors.onSurfaceCard
+                }
             )
         }
     }
