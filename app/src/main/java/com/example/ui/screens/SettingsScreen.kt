@@ -1,3 +1,4 @@
+
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
@@ -46,7 +47,11 @@ fun SettingsScreen(
     val context = LocalContext.current
     val view = LocalView.current
     val sectionColors = MasjidTheme.sectionColors
-    val selectedChipBg = if (sectionColors.isDark) sectionColors.sageButton else sectionColors.darkCardBg
+    val selectedChipBg = if (sectionColors.isDark) {
+        sectionColors.sageButton
+    } else {
+        sectionColors.darkCardBg
+    }
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -56,13 +61,16 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 700.dp),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            contentPadding = PaddingValues(
+                horizontal = 20.dp,
+                vertical = 20.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 Text(
                     text = "Settings & Preferences",
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = sectionColors.onSurfaceCard
                 )
@@ -70,21 +78,38 @@ fun SettingsScreen(
 
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = sectionColors.surfaceCardBg),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                    border = BorderStroke(1.dp, sectionColors.surfaceCardBorder),
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = sectionColors.surfaceCardBg
+                    ),
+                    elevation = CardDefaults.cardElevation(
+                        defaultElevation = 4.dp
+                    ),
+                    border = BorderStroke(
+                        1.dp,
+                        sectionColors.surfaceCardBorder
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         Text(
-                            "Appearance",
-                            style = MaterialTheme.typography.titleMedium,
+                            text = "Appearance",
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = sectionColors.onSurfaceCard
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf("SYSTEM" to "System", "LIGHT" to "Light", "DARK" to "Dark").forEach { (key, label) ->
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                "SYSTEM" to "System",
+                                "LIGHT" to "Light",
+                                "DARK" to "Dark"
+                            ).forEach { (key, label) ->
                                 FilterChip(
                                     selected = preferences.darkMode == key,
                                     onClick = { onSetDarkMode(key) },
@@ -95,20 +120,30 @@ fun SettingsScreen(
                                         selectedContainerColor = selectedChipBg,
                                         selectedLabelColor = TextOnDark
                                     ),
-                                    modifier = Modifier.testTag("settings_theme_${key.lowercase()}")
+                                    modifier = Modifier.testTag(
+                                        "settings_theme_${key.lowercase()}"
+                                    )
                                 )
                             }
                         }
 
                         Spacer(modifier = Modifier.height(4.dp))
+
                         Text(
-                            "Content Language",
-                            style = MaterialTheme.typography.titleMedium,
+                            text = "Content Language",
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = sectionColors.onSurfaceCard
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf("BOTH" to "EN + Urdu", "EN" to "English", "UR" to "Urdu").forEach { (key, label) ->
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                "BOTH" to "EN + Urdu",
+                                "EN" to "English",
+                                "UR" to "Urdu"
+                            ).forEach { (key, label) ->
                                 FilterChip(
                                     selected = preferences.contentLanguage == key,
                                     onClick = { onSetLanguage(key) },
@@ -124,35 +159,48 @@ fun SettingsScreen(
                         }
 
                         Spacer(modifier = Modifier.height(4.dp))
+
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 Text(
-                                    "Digital Zikr Haptics",
-                                    style = MaterialTheme.typography.titleSmall,
+                                    text = "Digital Zikr Haptics",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = sectionColors.onSurfaceCard
                                 )
+
                                 Text(
-                                    "Vibrate gently on each Tasbeeh tap",
-                                    style = MaterialTheme.typography.bodySmall,
+                                    text = "Vibrate gently on each Tasbeeh tap",
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = sectionColors.onSurfaceCardMuted
                                 )
                             }
+
                             Switch(
                                 checked = preferences.hapticsEnabled,
                                 onCheckedChange = { enabled ->
                                     onSetHaptics(enabled)
+
                                     if (enabled) {
-                                        triggerZikrHaptic(context = context, view = view, isCompletion = false)
+                                        triggerZikrHaptic(
+                                            context = context,
+                                            view = view,
+                                            isCompletion = false
+                                        )
                                     }
                                 },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = TextOnDark,
                                     checkedTrackColor = sectionColors.sageButton
                                 ),
-                                modifier = Modifier.testTag("settings_haptics_switch")
+                                modifier = Modifier.testTag(
+                                    "settings_haptics_switch"
+                                )
                             )
                         }
                     }
@@ -161,23 +209,53 @@ fun SettingsScreen(
 
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = sectionColors.surfaceCardBg),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-                    border = BorderStroke(1.dp, sectionColors.surfaceCardBorder),
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = sectionColors.surfaceCardBg
+                    ),
+                    elevation = CardDefaults.cardElevation(
+                        defaultElevation = 4.dp
+                    ),
+                    border = BorderStroke(
+                        1.dp,
+                        sectionColors.surfaceCardBorder
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         Text(
-                            "About MasjidConnect",
-                            style = MaterialTheme.typography.titleMedium,
+                            text = "About MasjidConnect",
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = sectionColors.onSurfaceCard
                         )
-                        Text("Target City: Kahuta, Pakistan", style = MaterialTheme.typography.bodyMedium, color = sectionColors.amberAccent)
-                        Text("Developer: Musaib Ahmed (242201022)", style = MaterialTheme.typography.bodySmall, color = sectionColors.onSurfaceCardMuted)
-                        Text("Class: CS-5A • Mobile App Development", style = MaterialTheme.typography.bodySmall, color = sectionColors.onSurfaceCardMuted)
-                        Text("Instructor: Sir Uzair", style = MaterialTheme.typography.bodySmall, color = sectionColors.onSurfaceCardMuted)
+
+                        Text(
+                            text = "Target City: Kahuta, Pakistan",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = sectionColors.amberAccent
+                        )
+
+                        Text(
+                            text = "Developer: Musaib Ahmed (242201022)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = sectionColors.onSurfaceCardMuted
+                        )
+
+                        Text(
+                            text = "Class: CS-5A • Mobile App Development",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = sectionColors.onSurfaceCardMuted
+                        )
+
+                        Text(
+                            text = "Instructor: Sir Uzair",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = sectionColors.onSurfaceCardMuted
+                        )
                     }
                 }
             }
