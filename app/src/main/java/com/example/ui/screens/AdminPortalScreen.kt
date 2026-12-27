@@ -111,11 +111,11 @@ fun AdminPortalScreen(
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 700.dp)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+           modifier = Modifier
+    .fillMaxSize()
+    .widthIn(max = 700.dp)
+    .padding(horizontal = 20.dp, vertical = 20.dp),
+verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (actionState is AdminActionState.Success || actionState is AdminActionState.Error) {
                 val isErr = actionState is AdminActionState.Error
@@ -474,7 +474,7 @@ private fun MosqueAdminEditorContent(
         if (mosque != null) {
             item {
                 Card(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = sectionColors.surfaceCardBg),
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                     border = BorderStroke(1.dp, sectionColors.surfaceCardBorder),
@@ -691,13 +691,16 @@ private fun SuperAdminDashboardContent(
                             border = BorderStroke(1.dp, sectionColors.surfaceCardBorder),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Column(modifier = Modifier.padding(14.dp)) {
+                           Column(
+    modifier = Modifier.padding(18.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp)
+) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = mosque.name + if (!mosque.active) " (Inactive)" else "",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
+                                           text = mosque.name + if (!mosque.active) " (Inactive)" else "",
+style = MaterialTheme.typography.titleLarge,
+fontWeight = FontWeight.Bold,
                                             color = sectionColors.onSurfaceCard
                                         )
                                         Text(
